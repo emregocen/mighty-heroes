@@ -15,6 +15,7 @@ MonoBehaviour:
   _displayName: Battle 2
   _environmentSceneName: Env_Dungeon
   _battleSiteId: Site_02
+  _postProcessProfile: {fileID: 11400000, guid: bcd115c4296d74bcf8a50735354a149e, type: 2}
   _boardRows: 4
   _boardColumns: 6
   _tileTypes: 01000000050000000400000003000000i
