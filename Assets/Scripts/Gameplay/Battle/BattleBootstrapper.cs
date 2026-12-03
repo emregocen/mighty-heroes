@@ -297,7 +297,8 @@ namespace MightyHeroes.Gameplay.Battle
 
         /// <summary>
         /// Finds the environment scene's BattleEnvironment and the level's battle
-        /// site, activates the site's sections and places the hero at the site's
+        /// site, activates the site's sections, applies the level's post process
+        /// profile and places the hero at the site's
         /// battle position facing the enemies (the intro then moves him to the
         /// site's intro position).
         /// The environment scene must already be loaded: BattleLoader loads it
@@ -323,6 +324,7 @@ namespace MightyHeroes.Gameplay.Battle
             }
 
             _battleEnvironment.ActivateSite(_battleSite);
+            _battleEnvironment.ApplyPostProcessProfile(CurrentLevel.PostProcessProfile);
 
             if (_heroComponent != null)
                 _heroComponent.transform.SetPositionAndRotation(_battleSite.HeroBattlePosition, _battleSite.HeroBattleRotation);

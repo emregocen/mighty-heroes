@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MightyHeroes.Core.Logging;
 using UnityEngine;
+using UnityEngine.Rendering.PostProcessing;
 
 namespace MightyHeroes.Gameplay.Battle.Environment
 {
@@ -18,6 +19,9 @@ namespace MightyHeroes.Gameplay.Battle.Environment
     /// site lists its own sections, all listed environment sections are
     /// disabled first and only the site's sections are enabled, so the device
     /// does not render the whole dungeon.
+    ///
+    /// Owns the environment's global post process volume; a level can replace
+    /// its profile through ApplyPostProcessProfile.
     /// </summary>
     public sealed class BattleEnvironment : MonoBehaviour
     {
@@ -25,6 +29,9 @@ namespace MightyHeroes.Gameplay.Battle.Environment
 
         [Tooltip("All large sections of the environment that sites may switch on or off. Optional.")]
         [SerializeField] private GameObject[] _sections = Array.Empty<GameObject>();
+
+        [Tooltip("Global post process volume of this environment. Its profile is the default; a level may replace it.")]
+        [SerializeField] private PostProcessVolume _postProcessVolume;
 
         private readonly Dictionary<string, BattleSite> _sitesById = new Dictionary<string, BattleSite>();
         private BattleSite _firstSite;
@@ -76,6 +83,26 @@ namespace MightyHeroes.Gameplay.Battle.Environment
                 if (section != null)
                     section.SetActive(true);
             }
+        }
+
+        /// <summary>
+        /// Uses the given profile on the environment volume. The asset itself is
+        /// assigned (not a copy), so tuning it in Play mode is saved. A null
+        /// profile keeps the volume's own profile.
+        /// </summary>
+        /// <param name="profile">Level's post process profile.</param>
+        public void ApplyPostProcessProfile(PostProcessProfile profile)
+        {
+            if (profile == null)
+                return;
+
+            if (_postProcessVolume == null)
+            {
+                GameLogger.Warning(LogSourceType.BattleSystem, $"BattleEnvironment: no Post Process Volume assigned on '{name}', level profile '{profile.name}' ignored.");
+                return;
+            }
+
+            _postProcessVolume.sharedProfile = profile;
         }
 
         // PRIVATE METHODS

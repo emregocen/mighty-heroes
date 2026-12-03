@@ -32,6 +32,10 @@ namespace MightyHeroes.Gameplay.Level
         [Tooltip("Battle site id inside the environment scene, e.g. 'Entrance'. Empty uses the first site.")]
         [SerializeField] private string _battleSiteId;
 
+        [Header("Visuals")]
+        [Tooltip("Post process profile for this level (color grading, bloom, vignette). Empty keeps the environment volume's own profile.")]
+        [SerializeField] private UnityEngine.Rendering.PostProcessing.PostProcessProfile _postProcessProfile;
+
         [Header("Board")]
         [SerializeField, Range(3, 8)] private int _boardRows = 4;
         [SerializeField, Range(3, 8)] private int _boardColumns = 5;
@@ -67,6 +71,9 @@ namespace MightyHeroes.Gameplay.Level
 
         /// <summary>Battle site id inside the environment scene; empty uses the first site.</summary>
         public string BattleSiteId => _battleSiteId;
+
+        /// <summary>Post process profile of the level, or null to keep the environment's default.</summary>
+        public UnityEngine.Rendering.PostProcessing.PostProcessProfile PostProcessProfile => _postProcessProfile;
 
         /// <summary>Puzzle board row count.</summary>
         public int BoardRows => _boardRows;
