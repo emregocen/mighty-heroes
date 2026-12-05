@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 9192358870364555745}
   - component: {fileID: 1617047830613053407}
   - component: {fileID: 5290750096450367331}
+  - component: {fileID: 2321736094765436913}
   m_Layer: 0
   m_Name: CM_BattleCamera
   m_TagString: Untagged
@@ -109,3 +110,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineRotateWithFollowTarget
   Damping: 1
+--- !u!114 &2321736094765436913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743296960052912028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92ae28633af1c4b6fb6a34a8dc93b45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MightyHeroes.Gameplay.Battle.Layout.CinemachineAspectFovAdapter
+  _referenceAspect: 0.625

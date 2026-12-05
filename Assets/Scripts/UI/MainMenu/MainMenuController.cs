@@ -7,7 +7,7 @@ namespace MightyHeroes.UI.MainMenu
 {
     /// <summary>
     /// Entry point for the main menu scene.
-    /// The play button starts the highest unlocked level through BattleLoader,
+    /// The play button starts the next level to play through BattleLoader,
     /// which loads the level's environment scene and BattleScene.
     /// </summary>
     public sealed class MainMenuController : MonoBehaviour
@@ -18,7 +18,7 @@ namespace MightyHeroes.UI.MainMenu
         [SerializeField] private Button _playButton;
 
         [Header("Levels")]
-        [Tooltip("Levels in play order. Play starts the highest unlocked one.")]
+        [Tooltip("Levels in play order. Play starts the next level and loops after the last one.")]
         [SerializeField] private LevelCatalogData _levelCatalog;
 
         // UNITY CALLBACKS
@@ -45,7 +45,10 @@ namespace MightyHeroes.UI.MainMenu
 
         private void OnPlayButtonClicked()
         {
-            int levelIndex = LevelProgressStore.HighestUnlockedLevel;
+            int levelIndex = LevelProgressStore.NextLevelIndex;
+
+            if (_levelCatalog != null && levelIndex >= _levelCatalog.Count)
+                levelIndex = 0;
 
             GameLogger.Log(LogSourceType.UI, $"MainMenuController: Play clicked, starting level {levelIndex}.");
             BattleLoader.LoadLevel(_levelCatalog, levelIndex);

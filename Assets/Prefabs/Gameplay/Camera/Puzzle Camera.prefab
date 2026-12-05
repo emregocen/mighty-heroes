@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8215527958253610840}
   - component: {fileID: 120191734071743008}
+  - component: {fileID: -5125152970153526397}
   m_Layer: 0
   m_Name: Puzzle Camera
   m_TagString: Untagged
@@ -83,3 +84,17 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &-5125152970153526397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7999208623330189140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a281a47dc6a354b6c8a1f556239f1de2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MightyHeroes.Gameplay.Battle.Layout.PuzzleCameraFitter
+  _referenceAspect: 0.625
+  _fitBottomSafeArea: 1

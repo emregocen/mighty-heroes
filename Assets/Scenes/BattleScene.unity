@@ -1862,6 +1862,7 @@ GameObject:
   - component: {fileID: 287195378}
   - component: {fileID: 287195380}
   - component: {fileID: 287195379}
+  - component: {fileID: 287195381}
   m_Layer: 0
   m_Name: CM_KillCamera
   m_TagString: Untagged
@@ -1951,6 +1952,19 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
+--- !u!114 &287195381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 287195377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92ae28633af1c4b6fb6a34a8dc93b45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MightyHeroes.Gameplay.Battle.Layout.CinemachineAspectFovAdapter
+  _referenceAspect: 0.625
 --- !u!1 &288069826
 GameObject:
   m_ObjectHideFlags: 0
@@ -13822,6 +13836,7 @@ GameObject:
   - component: {fileID: 1691170954}
   - component: {fileID: 1691170956}
   - component: {fileID: 1691170957}
+  - component: {fileID: 1691170958}
   m_Layer: 0
   m_Name: CM_IntroCamera
   m_TagString: Untagged
@@ -13901,6 +13916,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MightyHeroes.Gameplay.Battle.Intro.OrbitCameraRig
   _target: {fileID: 0}
   _pivotOffset: {x: 0, y: 1.3, z: 0}
+--- !u!114 &1691170958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1691170953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92ae28633af1c4b6fb6a34a8dc93b45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MightyHeroes.Gameplay.Battle.Layout.CinemachineAspectFovAdapter
+  _referenceAspect: 0.625
 --- !u!4 &1706569680 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8526288809255230084, guid: 41cd51f6be10247a0ab0099401a6eb72, type: 3}
