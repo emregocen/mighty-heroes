@@ -5,8 +5,10 @@ namespace MightyHeroes.Gameplay.Level
 {
     /// <summary>
     /// Persists level progress on the device with PlayerPrefs: the highest
-    /// unlocked level index and the best star rating of each level.
-    /// Level 0 is always unlocked. Stars never decrease.
+    /// unlocked level index, the next level to play and the best star rating
+    /// of each level. Level 0 is always unlocked. Stars never decrease.
+    /// The next level wraps to 0 after the last level, so play loops while
+    /// unlocked levels and stars are kept.
     ///
     /// Good enough for the demo; a save system can replace it later behind
     /// the same methods.
@@ -17,6 +19,9 @@ namespace MightyHeroes.Gameplay.Level
 
         private const string HighestUnlockedKey = "MightyHeroes.Progress.HighestUnlockedLevel";
 
+        /// <summary>Level index the play button starts next.</summary>
+        private const string NextLevelKey = "MightyHeroes.Progress.NextLevel";
+
         /// <summary>Best stars per level index, saved as a comma-separated list.</summary>
         private const string BestStarsKey = "MightyHeroes.Progress.BestStars";
 
@@ -26,6 +31,12 @@ namespace MightyHeroes.Gameplay.Level
 
         /// <summary>Highest unlocked level index (0 when nothing is saved).</summary>
         public static int HighestUnlockedLevel => PlayerPrefs.GetInt(HighestUnlockedKey, 0);
+
+        /// <summary>
+        /// Level index to play next. Falls back to the highest unlocked level
+        /// for saves made before this value existed.
+        /// </summary>
+        public static int NextLevelIndex => PlayerPrefs.GetInt(NextLevelKey, HighestUnlockedLevel);
 
         // PUBLIC METHODS
 
@@ -40,6 +51,17 @@ namespace MightyHeroes.Gameplay.Level
                 return;
 
             PlayerPrefs.SetInt(HighestUnlockedKey, levelIndex);
+            PlayerPrefs.Save();
+        }
+
+        /// <summary>Saves the level index the play button starts next.</summary>
+        /// <param name="levelIndex">Level index to play next; negative values are ignored.</param>
+        public static void SetNextLevel(int levelIndex)
+        {
+            if (levelIndex < 0)
+                return;
+
+            PlayerPrefs.SetInt(NextLevelKey, levelIndex);
             PlayerPrefs.Save();
         }
 
@@ -75,10 +97,11 @@ namespace MightyHeroes.Gameplay.Level
             PlayerPrefs.Save();
         }
 
-        /// <summary>Clears saved progress so only level 0 is unlocked and no stars are kept.</summary>
+        /// <summary>Clears saved progress so only level 0 is unlocked, played next and no stars are kept.</summary>
         public static void ResetProgress()
         {
             PlayerPrefs.DeleteKey(HighestUnlockedKey);
+            PlayerPrefs.DeleteKey(NextLevelKey);
             PlayerPrefs.DeleteKey(BestStarsKey);
             PlayerPrefs.Save();
         }

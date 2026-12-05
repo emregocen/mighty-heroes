@@ -7,8 +7,9 @@ namespace MightyHeroes.Gameplay.Level
 {
     /// <summary>
     /// Records the outcome of a won battle. On TurnBattleVictoryEvent it rates
-    /// the win by turns taken, saves the best stars for the level and unlocks
-    /// the next level. The result screen reads LastResult afterwards.
+    /// the win by turns taken, saves the best stars for the level, unlocks the
+    /// next level and sets it as the next one to play (wrapping to the first
+    /// level after the last). The result screen reads LastResult afterwards.
     /// Created and disposed by BattleBootstrapper.
     /// </summary>
     public sealed class LevelResultTracker : IDisposable
@@ -61,7 +62,10 @@ namespace MightyHeroes.Gameplay.Level
 
         // PRIVATE METHODS
 
-        /// <summary>Saves the stars and unlocks the next level when one exists.</summary>
+        /// <summary>
+        /// Saves the stars, unlocks the next level when one exists and sets the
+        /// next level to play; after the last level play returns to the first.
+        /// </summary>
         private void SaveProgress(int stars)
         {
             if (_levelIndex < 0)
@@ -69,8 +73,15 @@ namespace MightyHeroes.Gameplay.Level
 
             LevelProgressStore.RecordStars(_levelIndex, stars);
 
-            if (_levelCatalog != null && _levelIndex + 1 < _levelCatalog.Count)
-                LevelProgressStore.UnlockLevel(_levelIndex + 1);
+            if (_levelCatalog == null || _levelCatalog.Count == 0)
+                return;
+
+            int nextLevelIndex = (_levelIndex + 1) % _levelCatalog.Count;
+
+            if (nextLevelIndex > _levelIndex)
+                LevelProgressStore.UnlockLevel(nextLevelIndex);
+
+            LevelProgressStore.SetNextLevel(nextLevelIndex);
         }
 
         // EVENT HANDLERS
