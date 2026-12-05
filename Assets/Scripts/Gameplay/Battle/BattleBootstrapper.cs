@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using MightyHeroes.Core.EventSystem;
+using MightyHeroes.Core.Haptics;
 using MightyHeroes.Core.Logging;
 using MightyHeroes.Gameplay.Battle.Environment;
 using MightyHeroes.Gameplay.Battle.Formation;
+using MightyHeroes.Gameplay.Battle.Haptics;
 using MightyHeroes.Gameplay.Battle.Intro;
 using MightyHeroes.Gameplay.Battle.Targeting;
 using MightyHeroes.Gameplay.Battle.Timer;
@@ -140,6 +142,7 @@ namespace MightyHeroes.Gameplay.Battle
         private BattleTimerPresenter _battleTimerPresenter;
         private BattleFlowController _battleFlowController;
         private LevelResultTracker _levelResultTracker;
+        private BattleHapticPresenter _battleHapticPresenter;
 
         private readonly List<EnemyStateMachine> _enemyStateMachines = new List<EnemyStateMachine>();
 
@@ -201,6 +204,7 @@ namespace MightyHeroes.Gameplay.Battle
             InitializeStatusIcons();
             InitializeUltimateGauge();
             InitializeCombatFeedback();
+            InitializeHaptics();
             InitializeBattleFlowController();
         }
 
@@ -243,6 +247,7 @@ namespace MightyHeroes.Gameplay.Battle
             DisposeStatusIcons();
             DisposeUltimateGauge();
             DisposeCombatFeedback();
+            DisposeHaptics();
             DisposeTargetMarker();
             DisposeBattleTimer();
             DisposeCombatSystem();
@@ -861,6 +866,19 @@ namespace MightyHeroes.Gameplay.Battle
         }
 
         /// <summary>
+        /// Creates the haptic presenter with the platform haptic service, so
+        /// tile selection, matches and the ultimate are felt on the device.
+        /// Must run after InitializeHero.
+        /// </summary>
+        private void InitializeHaptics()
+        {
+            if (_heroComponent == null)
+                return;
+
+            _battleHapticPresenter = new BattleHapticPresenter(_eventHub, HapticServiceFactory.Create(), _heroComponent.EntityId);
+        }
+
+        /// <summary>
         /// Creates the status icon presenter and registers the hero and every
         /// formation enemy. Entities without a StatusIconBarView are skipped.
         /// Must run after InitializeHero and InitializeEnemies so entity ids exist.
@@ -1038,6 +1056,13 @@ namespace MightyHeroes.Gameplay.Battle
         {
             _targetMarkerPresenter?.Dispose();
             _targetMarkerPresenter = null;
+        }
+
+        /// <summary>Disposes the haptic presenter to unregister its event handlers.</summary>
+        private void DisposeHaptics()
+        {
+            _battleHapticPresenter?.Dispose();
+            _battleHapticPresenter = null;
         }
 
         /// <summary>Disposes the combat feedback presenter to unregister its event handlers.</summary>
